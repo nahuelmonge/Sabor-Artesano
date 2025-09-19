@@ -1,12 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
-import netlify from '@astrojs/netlify/static'; 
+import tailwind from '@astrojs/tailwind';
+import netlify from '@astrojs/netlify/static'; // o functions si usás SSR
 
-// https://astro.build/config
 export default defineConfig({
   adapter: netlify(),
-  vite: {
-    plugins: [tailwindcss()]
-  }
+  integrations: [tailwind()],
 });
